@@ -49,8 +49,20 @@
 
 .form-field input:focus,
 .form-field textarea:focus {
-    outline: 2px solid #FF5A1F;
+    outline: 3px solid #FF5A1F;
+    outline-offset: 3px;
     border-color: transparent;
+}
+
+.field-error {
+    margin-top: 6px;
+    color: #B3261E;
+    font-size: 13px;
+}
+
+.form-field.has-error input,
+.form-field.has-error textarea {
+    border-color: #B3261E;
 }
 
 .team {
@@ -89,8 +101,10 @@
     background-color: #F0EEE8;
 }
 
-.team-info h3 {
+.team-info h4 {
     font-size: 17px;
+    line-height: 1.2;
+    font-weight: 700;
     margin-bottom: 2px;
 }
 

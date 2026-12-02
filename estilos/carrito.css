@@ -75,6 +75,41 @@
     text-decoration: underline;
 }
 
+.qty-input {
+    width: 70px;
+    padding: 8px 10px;
+    border: 1px solid #DDD9D0;
+    border-radius: 8px;
+    background-color: #FBFAF7;
+    color: #15181B;
+    font-size: 15px;
+}
+
+.btn-remove {
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #B3261E;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-remove:hover {
+    background-color: #F6E3E1;
+}
+
+.cart-empty {
+    padding: 30px 20px;
+    text-align: center;
+    color: #5A6169;
+}
+
+.cart-empty a {
+    color: #FF5A1F;
+    font-weight: 600;
+}
+
 /* ============================================================
    CUPON Y TOTAL
    Bloques lado a lado para aplicar cupón y ver el resumen
@@ -126,7 +161,8 @@
 }
 
 .coupon-field input:focus {
-    outline: 2px solid #FF5A1F;
+    outline: 3px solid #FF5A1F;
+    outline-offset: 3px;
     border-color: transparent;
 }
 
@@ -151,10 +187,64 @@
     margin-bottom: 18px;
 }
 
+.total-row[hidden] {
+    display: none;
+}
+
+.cart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+#couponMessage {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+#couponMessage.is-error {
+    color: #B3261E;
+}
+
+#couponMessage.is-success {
+    color: #1E7A3C;
+}
+
+/* ============================================================
+   RESUMEN DE COMPRA
+   Confirmación que aparece después de finalizar la compra
+   ============================================================ */
+.purchase-summary {
+    margin: 40px 80px;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border: 1px solid #E7E3DA;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(17, 20, 24, 0.06);
+}
+
+.purchase-summary h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.purchase-summary p {
+    color: #5A6169;
+    font-size: 16px;
+}
+
 /* ============================================================
    MEDIA QUERIES - CARRITO
    Los bloques de cupón y total se apilan en pantalla chica
    ============================================================ */
+@media screen and (max-width: 1200px) {
+    .purchase-summary {
+        margin: 40px 50px;
+    }
+}
+
 @media screen and (max-width: 992px) {
     .coupon,
     .cart-total {
@@ -171,6 +261,10 @@
     .coupon-field input {
         max-width: none;
     }
+
+    .purchase-summary {
+        margin: 30px 24px;
+    }
 }
 
 @media screen and (max-width: 576px) {
@@ -181,5 +275,9 @@
 
     .coupon-field .btn {
         border-radius: 10px;
+    }
+
+    .cart-actions .btn {
+        width: 100%;
     }
 }

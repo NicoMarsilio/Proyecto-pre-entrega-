@@ -5,11 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto | Electro Online</title>
     <meta name="description" content="Contactá a Electro Online: formulario, equipo, teléfono, correo y ubicación en el mapa.">
+    <meta name="author" content="Nicolas Marsilio">
+    <meta name="theme-color" content="#111418">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <meta property="og:title" content="Contacto | Electro Online">
+    <meta property="og:description" content="Contactá a Electro Online: formulario, equipo, teléfono, correo y ubicación en el mapa.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:image" content="https://nicomarsilio.github.io/Proyecto-pre-entrega-/img/banner/banner.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../estilos/contacto.css">
 </head>
-<body>
+<body data-base="../">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
     <!-- ==================== HEADER ==================== -->
     <header class="header">
@@ -20,54 +29,58 @@
                 <li><a href="../index.html#products">Productos</a></li>
                 <li><a href="tienda.html">Tienda</a></li>
                 <li><a href="../index.html#reviews">Reseñas</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="contacto.html" aria-current="page">Contacto</a></li>
                 <li>
-                    <a href="carrito.html">
-                        Carrito <i class="fas fa-cart-shopping" aria-hidden="true"></i>
+                    <a href="carrito.html" aria-label="Carrito, 0 productos">
+                        Carrito <i class="fas fa-cart-shopping" aria-hidden="true"></i> <span class="cart-count" id="cartCount">0</span>
                     </a>
                 </li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="contenido">
 
         <!-- ==================== CABECERA ==================== -->
         <section class="page-header">
             <h1>Contacto</h1>
-            <p>Escribinos, llamanos o veninos a ver. Estamos para ayudarte.</p>
+            <p>Escribinos, llamanos o visitanos. Estamos para ayudarte.</p>
         </section>
 
         <!-- ==================== FORMULARIO ==================== -->
         <section class="contact-section section-p1 section-m1">
             <div class="section-heading">
-                <h2>Ponte en contacto</h2>
+                <h2>Ponete en contacto</h2>
                 <p>Completá el formulario y te respondemos dentro de las 24 horas hábiles.</p>
             </div>
 
             <div class="contact-container">
 
                 <!-- ============IMPORTANTE - FORMSPREE ==================== -->
-                <form class="contact-form" method="POST" action="https://formspree.io/f/mwlvbklr">
+                <form class="contact-form" method="POST" action="https://formspree.io/f/mwlvbklr" novalidate>
 
                     <div class="form-field">
                         <label for="name">Nombre y apellido</label>
-                        <input type="text" id="name" name="nombre" placeholder="Ej: Ana Pérez" required>
+                        <input type="text" id="name" name="nombre" placeholder="Ej: Ana Pérez" required aria-describedby="error-name">
+                        <p class="field-error" id="error-name" role="alert"></p>
                     </div>
 
                     <div class="form-field">
                         <label for="email">Correo electrónico</label>
-                        <input type="email" id="email" name="email" placeholder="Ej: ana@correo.com" required>
+                        <input type="email" id="email" name="email" placeholder="Ej: ana@correo.com" required aria-describedby="error-email">
+                        <p class="field-error" id="error-email" role="alert"></p>
                     </div>
 
                     <div class="form-field">
                         <label for="subject">Asunto</label>
-                        <input type="text" id="subject" name="asunto" placeholder="Ej: Consulta sobre un producto" required>
+                        <input type="text" id="subject" name="asunto" placeholder="Ej: Consulta sobre un producto" required aria-describedby="error-subject">
+                        <p class="field-error" id="error-subject" role="alert"></p>
                     </div>
 
                     <div class="form-field">
                         <label for="message">Mensaje</label>
-                        <textarea id="message" name="mensaje" placeholder="Contanos en qué podemos ayudarte..." required></textarea>
+                        <textarea id="message" name="mensaje" placeholder="Contanos en qué podemos ayudarte..." required aria-describedby="error-message"></textarea>
+                        <p class="field-error" id="error-message" role="alert"></p>
                     </div>
 
                     <button type="submit" class="btn">Enviar</button>
@@ -81,7 +94,7 @@
                     <article class="team-card">
                         <img src="../img/people/1.png" alt="Foto de Lucía Gómez" width="70" height="70">
                         <div class="team-info">
-                            <h3>Lucía Gómez</h3>
+                            <h4>Lucía Gómez</h4>
                             <p class="team-role">Vendedora</p>
                             <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+541155551234">+54 11 5555-1234</a></p>
                             <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:lucia@electroonline.com">lucia@electroonline.com</a></p>
@@ -91,7 +104,7 @@
                     <article class="team-card">
                         <img src="../img/people/2.png" alt="Foto de Diego Rivas" width="70" height="70">
                         <div class="team-info">
-                            <h3>Diego Rivas</h3>
+                            <h4>Diego Rivas</h4>
                             <p class="team-role">Soporte técnico</p>
                             <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+541155555678">+54 11 5555-5678</a></p>
                             <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:diego@electroonline.com">diego@electroonline.com</a></p>
@@ -101,7 +114,7 @@
                     <article class="team-card">
                         <img src="../img/people/3.png" alt="Foto de Sofia Martínez" width="70" height="70">
                         <div class="team-info">
-                            <h3>Sofía Martínez</h3>
+                            <h4>Sofía Martínez</h4>
                             <p class="team-role">Coordinadora</p>
                             <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+541155559012">+54 11 5555-9012</a></p>
                             <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:sofia@electroonline.com">sofia@electroonline.com</a></p>
@@ -130,11 +143,12 @@
                 <h2>Recibí ofertas antes que nadie</h2>
                 <p>Sumate a nuestra lista y enterate de lanzamientos y descuentos exclusivos.</p>
             </div>
-            <form class="newsletter-form" action="#" method="POST">
+            <form class="newsletter-form" novalidate>
                 <label class="label-hidden" for="newsletter-email">Correo electrónico</label>
                 <input type="email" id="newsletter-email" name="email" placeholder="Tu correo electrónico" required>
                 <button type="submit" class="btn">Suscribirme</button>
             </form>
+            <p class="form-message" id="newsletterMessage" role="status"></p>
         </section>
 
     </main>
@@ -187,9 +201,15 @@
 
         </div>
         <div class="copyright">
-            <p>&copy; 2026 Electro Online - Pre-entrega del curso de Front-End</p>
+            <p>&copy; 2026 Electro Online - Proyecto final del curso de Front-End | Nicolas Marsilio</p>
         </div>
     </footer>
+
+    <script src="../script/carritoStorage.js"></script>
+    <script src="../script/toast.js"></script>
+    <script src="../script/script.js"></script>
+    <script src="../script/contactoStorage.js"></script>
+    <script src="../script/contactoValidacion.js"></script>
 
 </body>
 </html>

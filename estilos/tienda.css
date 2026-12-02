@@ -20,8 +20,45 @@
 }
 
 /* ============================================================
+   CONTROLES DEL CATÁLOGO
+   Buscador, orden y cantidad de resultados
+   ============================================================ */
+.shop-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.shop-controls label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.shop-controls input,
+.shop-controls select {
+    padding: 10px 14px;
+    border: 1px solid #DDD9D0;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: #15181B;
+    font-size: 15px;
+}
+
+.shop-controls input {
+    min-width: 220px;
+}
+
+.shop-controls p {
+    width: 100%;
+    color: #5A6169;
+    font-size: 14px;
+}
+
+/* ============================================================
    MEDIA QUERIES - TIENDA
-   Ajustes de la intro en pantallas chicas
+   Ajustes de la intro y los controles en pantallas chicas
    ============================================================ */
 @media screen and (max-width: 768px) {
     .shop-intro h2 {
@@ -32,5 +69,14 @@
 @media screen and (max-width: 576px) {
     .shop-intro h2 {
         font-size: 22px;
+    }
+
+    .shop-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .shop-controls input {
+        min-width: 0;
     }
 }

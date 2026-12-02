@@ -1,8 +1,8 @@
 /* ============================================================
-   ELECTRO ONLINE - PRE-ENTREGA
+   ELECTRO ONLINE - PROYECTO FINAL
    Estilos globales del sitio: base, header, hero, productos,
-   banner, video, reseñas, newsletter, footer y cabeceras.
-   Solo HTML y CSS.
+   banner, video, reseñas, newsletter, modal, toast y footer.
+   HTML, CSS y JavaScript.
    ============================================================ */
 
 /* Google Fonts - una sola familia: Sora */
@@ -86,6 +86,71 @@ h3 {
     white-space: nowrap;
 }
 
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 16px;
+    z-index: 1000;
+    background-color: #FF5A1F;
+    color: #111418;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #FF5A1F;
+    outline-offset: 3px;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #111418;
+    border: 2px solid #FF5A1F;
+}
+
+.btn-outline:hover {
+    background-color: #FF5A1F;
+    color: #111418;
+}
+
+.btn:disabled {
+    background-color: #5A6169;
+    color: #FFFFFF;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status-message {
+    width: 100%;
+    padding: 30px 0;
+    text-align: center;
+    color: #5A6169;
+    font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    .btn:hover,
+    .product:hover,
+    .review-card:hover,
+    .team-card:hover {
+        transform: none !important;
+    }
+}
+
 .section-heading h2 {
     font-size: 34px;
     margin-bottom: 8px;
@@ -162,6 +227,24 @@ h3 {
 
 .main-nav i {
     font-size: 17px;
+}
+
+.cart-count {
+    display: inline-block;
+    min-width: 20px;
+    height: 20px;
+    line-height: 20px;
+    margin-left: 2px;
+    text-align: center;
+    background-color: #FF5A1F;
+    color: #111418;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.main-nav a[aria-current="page"] {
+    color: #FF5A1F;
 }
 
 @media screen and (max-width: 1200px) {
@@ -290,9 +373,9 @@ h3 {
 .product img {
     width: 100%;
     height: 200px;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 14px;
-    background-color: #F0EEE8;
+    background-color: #FFFFFF;
 }
 
 .product-description {
@@ -318,6 +401,12 @@ h3 {
     font-size: 18px;
     font-weight: 700;
     margin-bottom: 14px;
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 @media screen and (max-width: 1200px) {
@@ -354,7 +443,7 @@ h3 {
    Franja promocional con imagen de fondo y degradado
    ============================================================ */
 .banner {
-    background-image: linear-gradient(120deg, rgba(17, 20, 24, 0.92) 25%, rgba(255, 90, 31, 0.65)), url("img/banner/banner1.jpg");
+    background-image: linear-gradient(120deg, rgba(17, 20, 24, 0.92) 25%, rgba(255, 90, 31, 0.65)), url("img/banner/banner.png");
     background-size: cover;
     background-position: center;
     color: #FFFFFF;
@@ -411,12 +500,15 @@ h3 {
     margin-bottom: 26px;
 }
 
-.video-container src {
+.video-container video {
     width: 100%;
+    max-width: 800px;
     height: 480px;
     border: none;
-    border-radius: 20px;
+    border-radius: 12px;
     box-shadow: 0 10px 26px rgba(17, 20, 24, 0.14);
+    display: block;
+    margin: 0 auto;
 }
 
 @media screen and (max-width: 1200px) {
@@ -430,13 +522,13 @@ h3 {
         font-size: 26px;
     }
 
-    .video-container src {
+    .video-container video {
         height: 320px;
     }
 }
 
 @media screen and (max-width: 576px) {
-    .video-container src {
+    .video-container video {
         height: 220px;
     }
 }
@@ -572,12 +664,24 @@ h3 {
 }
 
 .newsletter-form input:focus {
-    outline: 2px solid #FF5A1F;
+    outline: 3px solid #FF5A1F;
+    outline-offset: 3px;
     border-color: transparent;
 }
 
 .newsletter-form .btn {
     border-radius: 0 10px 10px 0;
+}
+
+.form-message {
+    flex-basis: 100%;
+    margin-top: 10px;
+    color: #D8D5CE;
+    font-size: 14px;
+}
+
+.form-message.is-error {
+    color: #FFB4A3;
 }
 
 @media screen and (max-width: 1200px) {
@@ -603,6 +707,149 @@ h3 {
     .newsletter-form input {
         width: 100%;
     }
+}
+
+/* ============================================================
+   MODAL
+   Ventana de detalle de producto con foco controlado
+   ============================================================ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(17, 20, 24, 0.75);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 10px 24px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 14px 30px rgba(17, 20, 24, 0.30);
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background-color: #F6F4EF;
+    color: #15181B;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background-color: #FF5A1F;
+    color: #111418;
+}
+
+.modal-content img {
+    grid-row: 1 / span 5;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    border-radius: 14px;
+}
+
+.modal-content span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #FF5A1F;
+}
+
+.modal-content h2 {
+    font-size: 24px;
+}
+
+.modal-content p {
+    color: #5A6169;
+    font-size: 15px;
+}
+
+.modal-content .product-price {
+    color: #15181B;
+    font-size: 20px;
+    margin-bottom: 0;
+}
+
+.modal-content .btn {
+    justify-self: start;
+}
+
+@media screen and (max-width: 768px) {
+    .modal-content {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content img {
+        grid-row: auto;
+        height: 220px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .modal-content {
+        padding: 20px;
+    }
+
+    .modal-content h2 {
+        font-size: 20px;
+    }
+}
+
+/* ============================================================
+   TOAST
+   Aviso flotante que aparece y desaparece solo
+   ============================================================ */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    z-index: 1100;
+    max-width: 90%;
+    padding: 14px 22px;
+    background-color: #111418;
+    color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(17, 20, 24, 0.30);
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 20px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.toast.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.toast-error {
+    background-color: #B3261E;
 }
 
 /* ============================================================
@@ -731,7 +978,7 @@ h3 {
    Cabecera de páginas internas con imagen y degradado
    ============================================================ */
 .page-header {
-    background-image: linear-gradient(rgba(17, 20, 24, 0.88), rgba(17, 20, 24, 0.62)), url("img/banner/banner1.jpg");
+    background-image: linear-gradient(rgba(17, 20, 24, 0.88), rgba(17, 20, 24, 0.62)), url("img/banner/banner.png");
     background-size: cover;
     background-position: center;
     color: #FFFFFF;
